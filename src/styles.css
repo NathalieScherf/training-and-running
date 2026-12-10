@@ -1,0 +1,46 @@
+:root {
+  --bg: #f4f3f8; --surface: #fff; --ink: #22203a; --muted: #6a6784; --line: #dcdae8;
+  --menstrual: #b8435a; --follicular: #2f8577; --ovulation: #c98a0b; --luteal: #6454b0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink); background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main, .app-header { max-width: 960px; margin: 0 auto; padding: 1rem; }
+.app-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
+h1 { margin: 0; font-size: 1.4rem; }
+nav { display: flex; gap: .25rem; }
+button { font: inherit; padding: .5rem .9rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; }
+button[aria-current='page'] { background: var(--ink); color: #fff; }
+:focus-visible { outline: 3px solid var(--luteal); outline-offset: 2px; }
+.setup { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+form { background: var(--surface); padding: 1rem 1.25rem; border-radius: 8px; border: 1px solid var(--line); }
+.field { display: grid; gap: .25rem; margin-bottom: .9rem; }
+input, select { font: inherit; padding: .5rem; border: 1px solid var(--line); border-radius: 6px; }
+.field-error { color: var(--menstrual); margin: 0; font-size: .9rem; }
+.saved { color: var(--follicular); }
+.empty { color: var(--muted); }
+.phase-badge { display: inline-block; padding: .1rem .5rem; border-radius: 99px; font-size: .8rem; color: #fff; }
+.phase-badge.phase-menstrual { background: var(--menstrual); }
+.phase-badge.phase-follicular { background: var(--follicular); }
+.phase-badge.phase-ovulation { background: var(--ovulation); }
+.phase-badge.phase-luteal { background: var(--luteal); }
+.calendar-nav { display: flex; justify-content: space-between; align-items: center; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.weekday { text-align: center; color: var(--muted); font-size: .85rem; padding: .25rem; }
+.day { background: var(--surface); border-radius: 6px; border-top: 4px solid var(--line); min-height: 5rem; padding: .3rem; display: flex; flex-direction: column; font-size: .8rem; }
+.day.phase-menstrual { border-top-color: var(--menstrual); }
+.day.phase-follicular { border-top-color: var(--follicular); }
+.day.phase-ovulation { border-top-color: var(--ovulation); }
+.day.phase-luteal { border-top-color: var(--luteal); }
+.day.outside { opacity: .45; }
+.day.today { outline: 2px solid var(--ink); }
+.date-num { font-weight: 700; }
+.cycle-day { color: var(--muted); }
+.session { margin-top: auto; font-weight: 600; }
+.week { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; margin-bottom: 1rem; }
+.week header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.week h3 { margin: 0; font-size: 1rem; }
+.week-phases { display: flex; gap: .25rem; }
+.week ul { list-style: none; padding: 0; margin: .5rem 0 0; }
+.plan-day { display: grid; grid-template-columns: 7rem 7rem 1fr; gap: .5rem; padding: .35rem 0; border-top: 1px solid var(--line); align-items: center; }
+@media (max-width: 560px) { .day { min-height: 4rem; font-size: .7rem; } .plan-day { grid-template-columns: 5.5rem 6rem 1fr; } }
